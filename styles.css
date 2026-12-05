@@ -1,0 +1,439 @@
+/* ==========================================================
+
+/* 1. Base Reset & Theme Variables */
+:root {
+  --navy: #0f294a;
+  --navy-dark: #091b33;
+  --blue: #1d5bbf;
+  --blue-light: #e8f1fc;
+  --orange: #e86826;
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --text: #1b2430;
+  --muted: #4b5563;
+  --border: #d5dfec;
+  --green-bg: #e7f6ec;
+  --green-border: #1e7e34;
+  --red-bg: #fdecea;
+  --red-border: #b91c1c;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 2. Accessibility: Skip Link & Focus Outlines */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--navy);
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* 3. Layout Container */
+.container {
+  width: min(1040px, 92%);
+  margin: 0 auto;
+}
+
+main.container {
+  padding: 2rem 0 3rem;
+}
+
+/* 4. Header & Navigation */
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.brand-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: var(--navy);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  min-height: 44px;
+  line-height: 1.4;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.main-nav a:hover {
+  background-color: var(--blue-light);
+}
+
+.main-nav a.active,
+.main-nav a[aria-current="page"] {
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+.nav-toggle {
+  display: none;
+  background: var(--navy);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Language Switcher */
+.lang-switcher {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.lang-switcher a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.lang-switcher a:hover {
+  background-color: var(--blue-light);
+}
+
+.lang-switcher a.current-lang {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+/* 5. Typography, Hero & Cards */
+h1,
+h2,
+h3 {
+  color: var(--navy);
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  margin-bottom: 0.75rem;
+}
+
+.lead {
+  font-size: 1.08rem;
+  color: var(--muted);
+  max-width: 68ch;
+  margin-bottom: 1.25rem;
+}
+
+.pill-tag {
+  display: inline-block;
+  background-color: var(--blue-light);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.hero,
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(15, 41, 74, 0.05);
+}
+
+.hero {
+  margin-bottom: 1.75rem;
+  border-left: 6px solid var(--blue);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* 6. Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--navy-dark);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.btn-secondary:hover {
+  background-color: var(--blue-light);
+}
+
+/* 7. Interactive Clues (Warning Signs Page) */
+.clue-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  margin: 0.25rem 0;
+  background-color: #fff4ed;
+  color: #7c2d12;
+  border: 2px solid var(--orange);
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clue-btn[aria-expanded="true"] {
+  background-color: var(--orange);
+  color: #ffffff;
+}
+
+.clue-panel {
+  background-color: var(--blue-light);
+  border-left: 4px solid var(--blue);
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  margin: 0.5rem 0 1rem;
+}
+
+/* 8. Quiz & Feedback Form */
+.quiz-question {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.option,
+.option-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  margin: 0.45rem 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+.option:hover,
+.option-label:hover {
+  background-color: var(--blue-light);
+}
+
+.option.is-correct {
+  background-color: var(--green-bg);
+  border-color: var(--green-border);
+  font-weight: 600;
+}
+
+.option.is-wrong {
+  background-color: var(--red-bg);
+  border-color: var(--red-border);
+}
+
+.q-feedback {
+  margin-top: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.q-feedback.correct {
+  background-color: var(--green-bg);
+  border-left: 4px solid var(--green-border);
+}
+
+.q-feedback.incorrect {
+  background-color: var(--red-bg);
+  border-left: 4px solid var(--red-border);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--navy);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--surface);
+}
+
+/* 9. Footer */
+.site-footer {
+  background-color: var(--navy);
+  color: #e5edf7;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+  font-size: 0.92rem;
+}
+
+.site-footer a {
+  color: #ffffff;
+}
+
+/* 10. Responsive Mobile Menu & Reduced Motion */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .main-nav {
+    display: none;
+    width: 100%;
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

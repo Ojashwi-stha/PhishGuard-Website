@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Guide | Phish Guard</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="images/logo.png" alt="Phish Guard logo" class="brand-logo">
+        <span>Phish Guard</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html">Learn About Phishing</a></li>
+          <li><a href="resources.html" class="active" aria-current="page">Learning Resources</a></li>
+          <li><a href="quiz-feedback.html">Quiz &amp; Feedback</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switcher" aria-label="Language selection">
+        <a href="audio.html" class="current-lang" lang="en" aria-current="page">EN</a>
+        <a href="mexico/audio.html" lang="es">ES</a>
+        <a href="nepal/audio.html" lang="ne">NE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero">
+      <span class="pill-tag">Subpage: Audio Guide</span>
+      <h1>Phishing Audio Lesson &amp; Transcript</h1>
+      <p class="lead">
+        Listen to a quick audio recap or read along with the complete transcript below.
+      </p>
+    </section>
+
+    <section class="card" aria-label="Embedded audio player">
+      <h2>Listen to the Lesson</h2>
+      <audio controls preload="metadata" style="width: 100%; margin-top: 0.5rem;">
+        <source src="media/audio_en.mp3" type="audio/mpeg">
+        <track src="media/audio-captions-en.vtt" kind="subtitles" srclang="en" label="English" default>
+        Your browser does not support the HTML5 audio element.
+      </audio>
+    </section>
+
+    <section class="card" style="margin-top: 1.5rem;" aria-labelledby="transcript-heading">
+      <h2 id="transcript-heading">Full Written Transcript</h2>
+      <p>
+        Welcome to Phish Guard, your interactive guide to spotting and stopping phishing attacks before they reach your inbox. Phishing emails often create false urgency, use lookalike sender addresses, or hide suspicious links behind familiar logos.
+      </p>
+      <p>
+        Before clicking any link or downloading an attachment, pause and inspect the sender's full email domain and hover over URLs to verify where they actually lead. You can explore our Phish Guard Red-Flag Guide to examine real-world examples, or test your detection skills in the interactive phishing quiz. Need to review this content in another language? Use the language switcher at the top to view Phish Guard in English, Spanish, or Nepali.
+      </p>
+    </section>
+
+    <div class="btn-row" style="margin-top: 1.5rem;">
+      <a class="btn btn-secondary" href="video.html">Back: Video Guide</a>
+      <a class="btn btn-primary" href="quiz-feedback.html">Take the Quiz</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Phish Guard &mdash; Audio Guide</p>
+    </div>
+  </footer>
+</body>
+</html>

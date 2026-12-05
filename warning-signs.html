@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warning Signs | Phish Guard</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .section {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 1.5rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .email-preview {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #04AA6D;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.25rem;
+      line-height: 1.8;
+    }
+    .email-header {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .clue-btn {
+      background-color: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .clue-btn:hover,
+    .clue-btn.active {
+      background-color: #04AA6D;
+      border-color: #04AA6D;
+      color: #ffffff;
+    }
+    .note-box {
+      background-color: #ffffcc;
+      border-left: 4px solid #ffeb3b;
+      padding: 0.9rem 1.1rem;
+      margin-top: 1.25rem;
+      border-radius: 4px;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="images/logo.png" alt="Phish Guard logo" class="brand-logo">
+        <span>Phish Guard</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html" class="active" aria-current="page">Learn About Phishing</a></li>
+          <li><a href="resources.html">Learning Resources</a></li>
+          <li><a href="quiz-feedback.html">Quiz &amp; Feedback</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switcher" aria-label="Language selection">
+        <a href="warning-signs.html" class="current-lang" lang="en" aria-current="page">EN</a>
+        <a href="mexico/warning-signs.html" lang="es">ES</a>
+        <a href="nepal/warning-signs.html" lang="ne">NE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="section" aria-labelledby="warning-heading">
+      <span class="pill-tag">Subpage: Warning Signs</span>
+      <h1 id="warning-heading">Spot the Red Flags in a Fake Email</h1>
+      <p class="lead">
+        Click any highlighted clue inside the sample message below to see why scammers use that trick.
+      </p>
+
+      <div class="email-preview" role="region" aria-label="Sample phishing email">
+        <div class="email-header">
+          <div><strong>From:</strong> Helpdesk Alerts &lt;<button type="button" class="clue-btn" data-clue="sender">support@campus-mail-check.example</button>&gt;</div>
+          <div><strong>Subject:</strong> Urgent Account Notice</div>
+        </div>
+
+        <p style="margin: 0;">
+          <button type="button" class="clue-btn" data-clue="greeting">Dear Student</button>,
+          your email account will be deleted in
+          <button type="button" class="clue-btn" data-clue="panic">10 minutes</button>.
+          <button type="button" class="clue-btn" data-clue="password">Reply with your password immediately</button>
+          to keep your account active.
+        </p>
+      </div>
+
+      <div id="clue-drawer" class="note-box" aria-live="polite">
+        <strong>Tip:</strong> Click any highlighted phrase above to inspect the phishing trick.
+      </div>
+
+      <div class="btn-row" style="margin-top: 1.5rem;">
+        <a class="btn btn-secondary" href="learn.html">&larr; Back to Learn About Phishing</a>
+        <a class="btn btn-primary" href="prevention.html">Next: Prevention Tips &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Phish Guard &mdash; Warning Signs</p>
+    </div>
+  </footer>
+
+  <script>
+    const clues = {
+      sender: '<strong>1. Fake Sender Domain:</strong> "campus-mail-check.example" is not an official university email domain.',
+      greeting: '<strong>2. Generic Greeting:</strong> Scammers send mass emails using "Dear Student" because they do not know your real name.',
+      panic: '<strong>3. False Urgency:</strong> A "10 minutes" deadline tries to make you panic before checking with IT support.',
+      password: '<strong>4. Password Request:</strong> Real IT helpdesks never ask you to send your password by email.'
+    };
+
+    const buttons = document.querySelectorAll('.clue-btn');
+    const drawer = document.getElementById('clue-drawer');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        drawer.innerHTML = clues[btn.dataset.clue];
+      });
+    });
+  </script>
+</body>
+</html>

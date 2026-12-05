@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz &amp; Feedback | Phish Guard</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <img src="images/logo.png" alt="Phish Guard logo" class="brand-logo">
+        <span>Phish Guard</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        Menu
+      </button>
+
+<nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html">Learn About Phishing</a></li>
+          <li><a href="resources.html">Learning Resources</a></li>
+          <li><a href="quiz-feedback.html" class="active" aria-current="page">Quiz &amp; Feedback</a></li>
+        </ul>
+      </nav>
+	  
+      <div class="lang-switcher" aria-label="Language switcher">
+        <a href="quiz-feedback.html" class="current-lang" aria-current="page">EN</a>
+        <a href="mexico/quiz-feedback.html">ES</a>
+        <a href="nepal/quiz-feedback.html">NE</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero">
+      <span class="pill-tag">Practice &amp; Share</span>
+      <h1>Phishing Spot-Check Quiz &amp; Feedback</h1>
+      <p class="lead">Test your ability to spot suspicious clues in five quick scenarios, then share your thoughts on Phish Guard below.</p>
+    </section>
+
+    <!-- Interactive Quiz Section  -->
+    <section id="quizSection" class="card" aria-labelledby="quizHeading">
+      <h2 id="quizHeading">5-Question Phishing Quiz</h2>
+      <p id="progress" class="pill-tag" aria-live="polite">Question 1 of 5</p>
+
+      <h3 id="questionText" tabindex="-1">Loading question...</h3>
+      <div id="choices" class="btn-row" style="flex-direction: column; align-items: stretch;"></div>
+
+      <p id="feedback" aria-live="polite" style="margin-top: 1rem; font-weight: 600;"></p>
+      <div class="btn-row">
+        <button id="nextBtn" type="button" class="btn btn-primary" hidden>Next question</button>
+      </div>
+    </section>
+
+    <!-- Quiz Results Section -->
+    <section id="resultsSection" class="card" aria-labelledby="resultsHeading" hidden>
+      <h2 id="resultsHeading" tabindex="-1">Quiz Results</h2>
+      <p id="scoreText" style="font-size: 1.15rem; font-weight: 700;"></p>
+      <p id="gradeText"></p>
+      <div class="btn-row">
+        <button id="restartBtn" type="button" class="btn btn-secondary">Try Quiz Again</button>
+      </div>
+    </section>
+
+    <!-- Required POST Feedback Form -->
+    <section class="card" style="margin-top: 1.75rem;" aria-labelledby="feedbackFormHeading">
+      <h2 id="feedbackFormHeading">Share Your Feedback</h2>
+      <p>Have a suggestion or spotted a new scam trend? Let us know.</p>
+
+      <form method="POST" action="process.php">
+        <div class="form-group">
+          <label for="visitorName">Your Name</label>
+          <input type="text" id="visitorName" name="visitorName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="visitorEmail">Email Address</label>
+          <input type="email" id="visitorEmail" name="visitorEmail" required>
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Which section helped you most?</label>
+          <select id="topic" name="topic">
+            <option value="Warning Signs">Warning Signs</option>
+            <option value="Prevention">Prevention</option>
+            <option value="Video & Audio Guides">Video &amp; Audio Guides</option>
+            <option value="Practice Quiz">Practice Quiz</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="comments">Comments or Questions</label>
+          <textarea id="comments" name="comments" rows="4" maxlength="500" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send Feedback</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Phish Guard &mdash; CM130 Web Development Capstone by Ojashwi Shrestha.</p>
+    </div>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
