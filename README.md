@@ -20,6 +20,7 @@ WCAG & ARIA Compliance: Semantic HTML5 landmarks, keyboard-friendly navigation, 
 Cultural & Linguistic Adaptation: Phrasing, examples, and multimedia localized across English, Spanish, and Nepali.
 
 ## Site structure (per subsite)
+```
 Home                          (Level 1)
 ├── Learn About Phishing      (Level 2)
 │   ├── Warning Signs         (Level 3)
@@ -31,7 +32,6 @@ Home                          (Level 1)
 ```
 
 ## Folders
-
 ```
 phish-guard/
 - index.html...quiz.html    US / English subsite (8 pages)
